@@ -21,10 +21,10 @@
 (defvar lk/org-done-file (expand-file-name "~/Files/org/done.org"))
 
 (defvar lk/org-weekly-dir
-  (expand-file-name "~/Files/org/notes/weekly-checkins/"))
+  (expand-file-name "~/Files/org-weekly-checkins/"))
 
 (defvar lk/org-weekly-template
-  (expand-file-name "~/Files/org/templates/ref.org"))
+  (expand-file-name "~/Files/org-weekly-checkins/template.org"))
 
 (defun lk/org-revert-stale (&rest _)
   (dolist (buf (buffer-list))
