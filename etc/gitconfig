@@ -41,7 +41,7 @@
 [alias]
   pr-stack = !p git pr-stack
   pr-finish = !gh pr merge  -m -d
-  pr-create = !gh pr create --web
+  pr = !gh pr view && gh pr view --web || gh pr create --web
   update = !git stash && git fetch -ap && git pull -r && git cleanup-branches && git submodule update --init --recursive && git stash pop
   c = commit
   cm = commit -m

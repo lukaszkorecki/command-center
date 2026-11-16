@@ -75,7 +75,7 @@
 (setq auto-save-file-name-transforms
       '((".*" "~/.emacs_autosave/" t)))
 
-(use-package string-inflection :ensure t :defer t)
+(use-package string-inflection :ensure t)
 
 (require 'transient)
 (transient-define-prefix lk/string-inflection
