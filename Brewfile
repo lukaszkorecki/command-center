@@ -2,7 +2,6 @@
 
 # must have
 brew "mise"
-brew "libpq", link: true
 
 # neat to have
 brew "blink1"
