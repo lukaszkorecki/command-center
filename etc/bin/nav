@@ -76,7 +76,11 @@
     (log :warn "empty selection!")))
 
 (defn open-app [{:keys [args]}]
-  (if-let [app (fzf (->> ["/Applications" "/System/Applications"]
+  (if-let [app (fzf (->> ["/Applications"
+                          "/System/Applications"
+                          "/System/Applications/Utilities"
+                          "~/Applications"]
+                         (mapv fs/expand-home)
                          (mapcat #(fs/list-dir % "*.app"))
                          (map str)
                          sort)
