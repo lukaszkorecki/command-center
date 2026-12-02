@@ -12,6 +12,8 @@
 ;; add final newline automaticaly
 (setq require-final-newline t)
 
+;; M-q wrapping
+(setq-default fill-column 90)
 ;; indenting
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 2)

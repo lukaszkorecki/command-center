@@ -34,6 +34,7 @@
   (let ((default-directory (project-root (project-current t))))
     (browse-url (call-interactively #'git-link-homepage))))
 
+
 (use-package git-link
   :ensure t
   :bind (("C-x g" . lk/git-link-dispatch))
@@ -41,6 +42,8 @@
   ;;       it's easier that way in terms of reloading configs and such
   ;; git-link only autoloads `git-link-dispatch'; the infix suffixes below live
   ;; in git-link-transient.el and must be loaded before they can be referenced.
+  (setq git-link-consider-ssh-config t)
+
   (require 'git-link-transient)
   (transient-define-prefix lk/git-link-dispatch
     ()

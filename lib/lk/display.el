@@ -299,10 +299,5 @@ size - all as fractions (0.0-1.0) of the work area."
   :ensure t
   :init (load-theme 'modus-operandi t))
 
-;; (use-package almost-mono-themes
-;;   :ensure t
-;;   :config
-;;   (load-theme 'almost-mono-white t))
-
 (provide 'lk/display)
 ;;; display.el ends here
