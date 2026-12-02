@@ -101,3 +101,12 @@ fi
 mise trust -q private-configs
 mise -C private-configs bootstrap dotfiles apply -y --force
 '''
+
+[tasks.fonts]
+run = '''
+mkdir -p /tmp/fontinstall
+cd /tmp/fontinstall
+curl -o fonts.zip -L https://github.com/anomalyco/openmono/releases/latest/download/OpenMonoAll.zip -v
+unzip fonts.zip
+for file in $(find . -type f -name '*.ttf') ; do cp -v $file ~/Library/Fonts/ ; done
+'''

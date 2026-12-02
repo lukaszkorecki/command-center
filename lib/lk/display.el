@@ -25,6 +25,25 @@
 (setq-default indicate-empty-lines nil)
 (setq-default indicate-buffer-boundaries 'left)
 
+(use-package nerd-icons
+  :ensure t
+  :custom
+   (nerd-icons-font-family "OpenMono Nerd"))
+
+(use-package nerd-icons-ibuffer
+  :ensure t
+  :hook (ibuffer-mode . nerd-icons-ibuffer-mode))
+
+(use-package nerd-icons-dired
+  :ensure t
+  :hook
+  (dired-mode . nerd-icons-dired-mode))
+
+(use-package nerd-icons-completion
+  :ensure t
+  :config
+  (nerd-icons-completion-mode))
+
 (defun lk/set-frame-font-size (height)
   (interactive "nFont size: ")
   (let* ((frame (selected-frame)))
@@ -51,7 +70,7 @@
   (lk/set-frame-font-size lk/font-size-xl))
 
 (defun on-after-init ()
-  (lk/set-font "Noto Sans Mono")
+  (lk/set-font "OpenMono Nerd")
   (unless (display-graphic-p (selected-frame))
     (set-face-background 'default "unspecified-bg" (selected-frame))))
 

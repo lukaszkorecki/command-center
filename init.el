@@ -22,7 +22,6 @@
 
 ;; system tweaks: Mac-specific settings, which-key
 (require 'lk/system-tweaks)
-
 ;; display: frames, fonts, colors, window management
 (require 'lk/display)
 

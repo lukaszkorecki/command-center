@@ -15,5 +15,7 @@ shell-integration = zsh
 shell-integration-features = no-cursor
 
 theme = modus-operandi
-font-family = "Not Sans Mono"
+font-family = "OpenMono Nerd"
+font-feature = cv01
+font-feature = cv04
 font-size = 13

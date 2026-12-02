@@ -17,8 +17,10 @@
                 git-link go-mode graphql-mode hl-todo ibuffer-project
                 jinja2-mode json-mode kaocha-runner
                 keychain-environment magit-gh marginalia markdown-mode
-                mermaid-mode mise modus-themes nginx-mode orderless
-                org-appear org-bullets org-modern org-tidy paredit
+                mermaid-mode mise modus-themes nerd-icons
+                nerd-icons-completion nerd-icons-dired
+                nerd-icons-ibuffer nginx-mode orderless org-appear
+                org-bullets org-modern org-tidy paredit
                 project-rootfile python-mode restclient sqlup-mode
                 string-inflection swift-mode terraform-mode time-zones
                 transpose-frame typescript-mode undo-tree
