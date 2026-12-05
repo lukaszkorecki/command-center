@@ -49,6 +49,9 @@ fi
 alias gcd='cd $(git root)'
 # go to project root, might be repo root but not necessarily
 alias pcd='cd $(project-root-path)'
+# fzf jump to a repo
+export NAV_REPO_ROOT="~/Projects/"
+alias jcd='cd $(nav repo --echo )'
 
 if [[ "$(which bat)" == /* ]]; then
   export BAT_THEME=GitHub
@@ -69,7 +72,6 @@ if [[ "$(which bat)" == /* ]]; then
 fi
 
 export EDITOR="${HOME}/.emacs.d/etc/bin/emacscl"
-export NAV_REPO_ROOT="~/Projects/"
 
 ## navigation
 # make path operations work like bash (e.g. M-backspace deletes path fragments)
