@@ -38,6 +38,7 @@ description = "Full setup, run last by `mise bootstrap`"
 run = [
   "mise run profile",
   "mise run brew",
+  "mise run touch-id-sudo",
   "mise run private",
   "mise run check-deps",
   "mise -C private-configs run ssh",
@@ -64,6 +65,18 @@ echo "wrote $rc (env = $MISE_ENV)"
 description = "Install Brewfile packages"
 env = { HOMEBREW_AUTO_UPDATE_SECS = "9600" }
 run = "brew bundle --file=Brewfile"
+
+# sudo_local survives macOS updates; edits to /etc/pam.d/sudo do not.
+[tasks.touch-id-sudo]
+description = "Enable Touch ID for sudo"
+run = '''
+f=/etc/pam.d/sudo_local
+if grep -qs '^auth.*pam_tid\.so' "$f"; then
+  exit 0
+fi
+sed 's/^#auth/auth/' /etc/pam.d/sudo_local.template | sudo tee "$f" >/dev/null
+echo "Touch ID enabled for sudo ($f)"
+'''
 
 [tasks.check-deps]
 description = "Verify tools, profile and 1Password CLI access"
