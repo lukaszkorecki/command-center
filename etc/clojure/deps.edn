@@ -1,10 +1,11 @@
 {:aliases {:dev/rumble {:extra-deps {org.clojars.lukaszkorecki/rumble {:mvn/version "1.1.0.47"}
-                                     cheshire/cheshire {:mvn/version "6.1.0"}
+                                     cheshire/cheshire {:mvn/version "6.2.1"}
                                      hato/hato {:mvn/version "1.1.0-SNAPSHOT"}
-                                     babashka/fs {:mvn/version "0.5.30"}}
+                                     babashka/fs {:mvn/version "0.5.35"}}
                         :extra-paths ["dev-resources" "test"]
                         :jvm-opts ["-XX:-OmitStackTraceInFastThrow"
                                    "-Duser.timezone=UTC"
+                                   "-Djava.awt.headless=true"
                                    "-Dfile.encoding=UTF-8"]}
 
            :dev/nrepl {:main-opts ["-m" "nrepl.cmdline"
@@ -12,15 +13,16 @@
                        :jvm-opts ["-XX:-OmitStackTraceInFastThrow"
                                   "-Duser.timezone=UTC"
                                   "-Dfile.encoding=UTF-8"
+                                  "-Djava.awt.headless=true"
                                   "-Djdk.attach.allowAttachSelf"]
-                       :extra-deps {nrepl/nrepl {:mvn/version "1.5.2"}
-                                    cider/cider-nrepl {:mvn/version "0.58.0"}}}
+                       :extra-deps {nrepl/nrepl {:mvn/version "1.8.0"}
+                                    cider/cider-nrepl {:mvn/version "0.65.1"}}}
 
            :dev/cloverage {:main-opts ["-m" "cloverage.coverage" "-p" "src" "-s" "test"]
                            :extra-deps {cloverage/cloverage {:mvn/version "1.2.4"}}}
 
            :dev/outdated {:deps {com.github.liquidz/antq {:mvn/version "2.11.1276"}
-                                 org.slf4j/slf4j-nop {:mvn/version "2.0.17"}}
+                                 org.slf4j/slf4j-nop {:mvn/version "2.0.20"}}
                           :main-opts ["-m" "antq.core"
                                       "--check-clojure-tools"
                                       "--upgrade"

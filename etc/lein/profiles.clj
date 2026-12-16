@@ -1,41 +1,42 @@
-{:user {:dependencies [[org.clojars.lukaszkorecki/rumble "1.1.0.47"]]
+ {:user {:dependencies [[org.clojars.lukaszkorecki/rumble "1.1.0.47"]]
+         :repl-options {:color false}
+         :aliases { ;; do not override `lein test`
+                   "kaocha" ["run" "-m" "kaocha.runner"]
 
-        :repl-options {:color false}
+                   "outdated-check" ["with-profile" "+antq,-dev,-repl,-cloverage,-system,-base,-user"
+                                     "run" "-m" "antq.core"]
 
-        :aliases {;; do not override `lein test`
-                  "kaocha" ["run" "-m" "kaocha.runner"]
+                   "outdated" ["with-profile" "antq"
+                               "run" "-m" "antq.core" "--upgrade" "--force"]
 
-                  "outdated-check" ["with-profile" "+antq,-dev,-repl,-cloverage,-system,-base,-user"
-                                    "run" "-m" "antq.core"]
+                   "cloverage" ["with-profile" "+coverage"
+                                "cloverage"
+                                "-e" ".*dev.*"
+                                "-e" ".*repl.*"
+                                "-e" ".*benchmark.*"]
 
-                  "outdated" ["with-profile" "antq"
-                              "run" "-m" "antq.core" "--upgrade" "--force"]
+                   "cider-repl" ["with-profile" "+repl"
+                                 "repl" ":headless"]}}
 
-                  "cloverage" ["with-profile" "+coverage"
-                               "cloverage"
-                               "-e" ".*dev.*"
-                               "-e" ".*repl.*"
-                               "-e" ".*benchmark.*"]
+  :repl {:dependencies [[org.clojars.lukaszkorecki/rumble "1.1.0.47"]
+                        [nrepl/nrepl "1.8.0"]
+                        [cider/cider-nrepl "0.65.1"]]
+         :jvm-opts ^:replace ["-XX:-OmitStackTraceInFastThrow"
+                              "-Djdk.attach.allowAttachSelf"
+                              "-Dclojure.main.report=stderr"
+                              "-Djava.awt.headless=true"]
+         :repl-options {:color false}}
 
-                  "cider-repl" ["with-profile" "+repl"
-                                "repl" ":headless"]}}
+  :antq {:global-vars {*warn-on-reflection* false}
+         :jvm-opts ^replace ["-Dorg.slf4j.simpleLogger.defaultLogLevel=INFO"
+                             "-DLOG_LEVEL=INFO"
+                             "-XX:-OmitStackTraceInFastThrow"]
+         :dependencies [[com.github.liquidz/antq "RELEASE"]
+                        ;; silencelogs from antq
+                        ^:displace [org.slf4j/slf4j-api "RELEASE"]
 
- :repl {:dependencies [[org.clojars.lukaszkorecki/rumble "1.1.0.47"]
-                       [nrepl/nrepl "1.5.2"]
-                       [cider/cider-nrepl "0.58.0"]]
-        :jvm-opts ^:replace ["-XX:-OmitStackTraceInFastThrow" "-Djdk.attach.allowAttachSelf"]
-        :repl-options {:color false}}
-
- :antq {:global-vars {*warn-on-reflection* false}
-        :jvm-opts ^replace ["-Dorg.slf4j.simpleLogger.defaultLogLevel=INFO"
-                            "-DLOG_LEVEL=INFO"
-                            "-XX:-OmitStackTraceInFastThrow"]
-        :dependencies [[com.github.liquidz/antq "RELEASE"]
-                       ;; silencelogs from antq
-                       ^:displace [org.slf4j/slf4j-api "RELEASE"]
-
-                       ;; these are needed when running checks
-                       ;; in repos with older dependencies
-                       [org.clojure/tools.reader "1.4.2"]
-                       [org.yaml/snakeyaml "2.2"]]}
- :coverage {:plugins [[lein-cloverage "1.2.4"]]}}
+                        ;; these are needed when running checks
+                        ;; in repos with older dependencies
+                        [org.clojure/tools.reader "1.6.0"]
+                        [org.yaml/snakeyaml "2.7"]]}
+  :coverage {:plugins [[lein-cloverage "1.2.4"]]}}
