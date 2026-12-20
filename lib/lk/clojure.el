@@ -181,7 +181,5 @@ clojure-ts-semantic-indent-rules. Merges cljfmt built-in defaults with custom :e
               ("C-c C-;" . cider-pprint-eval-last-sexp-to-comment)
               ("C-c n i " . lk/failed-tests-in-repl-buffer)))
 
-(use-package kaocha-runner :ensure t :after (cider-mode))
-
 (provide 'lk/clojure)
 ;;; clojure.el ends here

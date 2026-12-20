@@ -20,7 +20,7 @@
                 mermaid-mode mise modus-themes nerd-icons
                 nerd-icons-completion nerd-icons-dired
                 nerd-icons-ibuffer nginx-mode orderless org-appear
-                org-bullets org-modern org-tidy paredit
+                org-bullets org-modern org-social org-tidy paredit
                 project-rootfile python-mode restclient sqlup-mode
                 string-inflection swift-mode terraform-mode time-zones
                 transpose-frame typescript-mode undo-tree
