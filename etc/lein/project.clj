@@ -24,8 +24,8 @@
                                            "repl" ":headless"]}}
 
             :repl {:dependencies [[org.clojars.lukaszkorecki/rumble "1.1.0.47"]
-                                  [nrepl/nrepl "1.8.0"]
-                                  [cider/cider-nrepl "0.65.1"]]
+                                  #_[nrepl/nrepl "1.8.0"]
+                                  #_[cider/cider-nrepl "0.65.1"]]
                    :jvm-opts ^:replace ["-XX:-OmitStackTraceInFastThrow"
                                         "-Djdk.attach.allowAttachSelf"
                                         "-Dclojure.main.report=stderr"

@@ -166,7 +166,6 @@ clojure-ts-semantic-indent-rules. Merges cljfmt built-in defaults with custom :e
 (use-package cider
   :ensure t
   :demand t
-
   :hook (cider-mode .
                     (lambda ()
                       (unbind-key "C-x s" cider-mode-map)
